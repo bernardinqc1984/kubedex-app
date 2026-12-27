@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-export type Level = 'Apprenti' | 'Ingenieur' | 'Architecte' | 'Maitre du Cluster'
+export type Level = 'Apprenti' | 'Ingénieur' | 'Architecte' | 'Maître du Cluster'
 
 interface UserState {
   username: string
@@ -16,9 +16,9 @@ interface UserState {
 }
 
 const getLevel = (xp: number): Level => {
-  if (xp >= 3000) return 'Maitre du Cluster'
+  if (xp >= 3000) return 'Maître du Cluster'
   if (xp >= 1500) return 'Architecte'
-  if (xp >= 500) return 'Ingenieur'
+  if (xp >= 500) return 'Ingénieur'
   return 'Apprenti'
 }
 

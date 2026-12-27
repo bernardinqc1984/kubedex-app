@@ -33,13 +33,16 @@ export function LessonPage() {
     startLesson(lesson.id)
   }, [lessonId, lesson, content, startLesson])
 
-  const nextId = useMemo(() => {
+  const { prevId, nextId } = useMemo(() => {
     const list = worlds[0].lessons
     const idx = list.findIndex((l) => l.id === lessonId)
-    return idx >= 0 && idx < list.length - 1 ? list[idx + 1].id : null
+    return {
+      prevId: idx > 0 ? list[idx - 1].id : null,
+      nextId: idx >= 0 && idx < list.length - 1 ? list[idx + 1].id : null,
+    }
   }, [lessonId])
 
-  if (!lesson || !content) return <main className="p-6">Lecon introuvable.</main>
+  if (!lesson || !content) return <main className="p-6">Leçon introuvable.</main>
 
   const onValidate = () => {
     const result = content.validate(code)
@@ -59,22 +62,42 @@ export function LessonPage() {
   }
 
   return (
-    <main className="mx-auto grid max-w-7xl gap-4 px-4 py-6 lg:grid-cols-5">
-      <div className="lg:col-span-2"><TheoryPanel lesson={lesson} theory={content.theory} /></div>
-      <section className="panel space-y-3 p-4 lg:col-span-3">
-        <div className="rounded-lg border border-border bg-bg p-3 text-sm">{content.exerciseInstructions}</div>
+    <main className="mx-auto grid max-w-7xl gap-4 px-5 py-6 lg:grid-cols-5">
+      <div className="lg:col-span-2">
+        <TheoryPanel lesson={lesson} theory={content.theory} />
+      </div>
+      <section className="card space-y-3 p-5 lg:col-span-3">
+        <div className="rounded-lg border border-line bg-paper-2 p-3 text-sm">{content.exerciseInstructions}</div>
         <div className="space-y-2">
-          {content.hints.slice(0, showHints).map((hint, idx) => <div key={hint} className="rounded border border-yellow-500/30 bg-yellow-500/10 p-2 text-sm">{idx + 1}. {hint}</div>)}
-          {showHints < 3 ? <button className="text-sm text-yellow-300 underline" onClick={() => setShowHints((v) => v + 1)}>Afficher un indice</button> : null}
+          {content.hints.slice(0, showHints).map((hint, idx) => (
+            <div key={hint} className="rounded-md border-l-[3px] border-accent bg-paper-2 p-2.5 text-sm">
+              <strong className="text-accent-deep">Indice {idx + 1}.</strong> {hint}
+            </div>
+          ))}
+          {showHints < content.hints.length ? (
+            <button className="text-sm font-semibold text-accent-deep underline underline-offset-4" onClick={() => setShowHints((v) => v + 1)}>
+              Afficher un indice
+            </button>
+          ) : null}
         </div>
         <CodeEditor value={code} onChange={setCode} mode={content.exerciseType} />
-        <button className="w-full rounded-lg bg-cyan-400 px-4 py-3 font-semibold text-black" onClick={onValidate}>Valider</button>
-        {error ? <p className="text-sm text-red-400">{error}</p> : null}
-        {success ? <p className="text-sm text-green-400">{content.successMessage}</p> : null}
+        <button className="btn-primary btn-accent w-full !py-3" onClick={onValidate}>
+          Valider
+        </button>
+        {error ? <p className="text-sm font-medium text-accent-deep" role="alert">{error}</p> : null}
+        {success ? <p className="text-sm font-medium text-teal" role="status">{content.successMessage}</p> : null}
         {output ? <TerminalOutput output={output} /> : null}
-        <div className="flex justify-between">
-          <Link to={`/lesson/${worlds[0].lessons[Math.max(0, worlds[0].lessons.findIndex((l) => l.id === lessonId) - 1)].id}`} className="text-sm text-slate-300">← Precedent</Link>
-          {nextId ? <button className="text-sm text-cyan-300" onClick={() => navigate(`/lesson/${nextId}`)}>Lecon suivante →</button> : null}
+        <div className="flex justify-between pt-1">
+          {prevId ? (
+            <Link to={`/lesson/${prevId}`} className="text-sm text-ink-soft transition-colors hover:text-accent-deep">← Leçon précédente</Link>
+          ) : (
+            <span />
+          )}
+          {nextId ? (
+            <button className="text-sm font-semibold text-accent-deep underline underline-offset-4" onClick={() => navigate(`/lesson/${nextId}`)}>
+              Leçon suivante →
+            </button>
+          ) : null}
         </div>
       </section>
       <XPPopup xp={showXp} />

@@ -6,17 +6,28 @@ export function BadgeUnlock({ badgeId, onClose }: { badgeId: string | null; onCl
   return (
     <AnimatePresence>
       {badge ? (
-        <motion.div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        <motion.div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4"
+          onClick={onClose}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
           <motion.div
-            className="w-full max-w-md rounded-xl border border-white/10 bg-surface p-6 text-center"
+            className="w-full max-w-md rounded-2xl border border-line bg-card p-6 text-center shadow-2xl"
             initial={{ scale: 0.6, rotate: -6 }}
             animate={{ scale: 1, rotate: 0 }}
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-label="Badge débloqué"
           >
-            <div className="text-6xl">{badge.emoji}</div>
-            <h3 className="mt-3 text-xl font-bold">Badge debloque</h3>
-            <p className="text-slate-300">{badge.name}</p>
-            <button className="mt-6 rounded-lg bg-cyan-500 px-4 py-2 font-medium text-black" onClick={onClose}>Continuer</button>
+            <div className="text-6xl" aria-hidden="true">{badge.emoji}</div>
+            <h3 className="mt-3 font-display text-xl font-semibold">Badge débloqué</h3>
+            <p className="font-medium text-accent-deep">{badge.name}</p>
+            <p className="mt-1 text-sm text-ink-soft">{badge.description}</p>
+            <button className="btn-primary btn-accent mt-6" onClick={onClose}>
+              Continuer
+            </button>
           </motion.div>
         </motion.div>
       ) : null}

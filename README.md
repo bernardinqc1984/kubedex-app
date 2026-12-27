@@ -1,101 +1,39 @@
 # KubeDex
 
-Plateforme d'apprentissage gamifiee de Docker et Kubernetes, inspiree de codedex.io.
+Apprendre Docker et Kubernetes… en jouant. KubeDex transforme la courbe d'apprentissage en carte du monde :
+chaque notion se valide par une vraie commande, tapée dans un éditeur du navigateur.
+
+**Statut honnête :** le Monde 1 (« La Forge des Conteneurs », 8 leçons Docker) est jouable aujourd'hui.
+Les mondes 2 à 5 sont en cours d'écriture — la roadmap est publique, sans fausse promesse.
 
 ## Stack
 
-- React + TypeScript + Vite
-- Tailwind CSS
-- React Router
-- Zustand (persist localStorage)
-- Framer Motion
-- CodeMirror 6
+- React 19 + TypeScript + Vite 7
+- Tailwind CSS v4 (thème « papier/encre » défini via `@theme` dans `src/index.css`)
+- Zustand (persistance localStorage) + Framer Motion
+- CodeMirror (éditeur CLI/YAML) + react-markdown (théorie)
 
-## Lancer le projet
+## Démarrer
 
 ```bash
 npm install
 npm run dev
 ```
 
-Puis ouvrir [http://localhost:5173](http://localhost:5173).
+## Construire & déployer
 
-## Architecture
-
-- `src/store`: etat utilisateur/progression (XP, streak, badges, lecons)
-- `src/data`: metadonnees des mondes + contenu des lecons
-- `src/components`: UI (layout, gamification, carte du monde, lecons)
-- `src/pages`: pages routables (landing, dashboard, map, lecon, classement, profil)
-# React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+npx vercel deploy --prod   # requiert VERCEL_TOKEN ou `vercel login`
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Le fichier `vercel.json` contient les rewrites SPA : n'importe quelle route (`/dashboard`, `/lesson/...`)
+sert `index.html` au lieu de renvoyer une 404.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Confidentialité
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Aucun compte, aucun serveur : la progression vit dans le `localStorage` du navigateur.
+
+## Licence
+
+MIT — voir `LICENSE`.
